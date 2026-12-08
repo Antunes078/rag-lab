@@ -5,6 +5,7 @@ PDF (inclusive escaneado): o Gemini transcreve o texto uma única vez e a transc
 fica em cache/ no bucket. Uma nova ingestão reaproveita o cache e não gasta tokens."""
 import json
 import os
+import re
 
 import boto3
 
@@ -13,18 +14,128 @@ import common
 BUCKET = os.environ["BUCKET"]
 s3 = boto3.client("s3")
 
-CHUNK = 1200
-OVERLAP = 150
+CHUNK = 1800
+OVERLAP = 200
 MAX_PDF_BYTES = 10 * 1024 * 1024  # o Gemini aceita até 20 MB por requisição, e o base64 aumenta 33%
 MAX_PDF_TOKENS = 8192             # teto da transcrição de cada PDF
 MARGEM_MS = 15_000                # tempo reservado para embeddings e gravação do índice
 MIN_CHAMADA_MS = 30_000           # abaixo disso, não começa outra transcrição
 
 
+
+def _tail_context(items, max_chars, separator):
+    """Retém unidades completas do final anterior como contexto sobreposto."""
+    tail = []
+    for item in reversed(items):
+        candidate = [item] + tail
+        if len(separator.join(candidate)) > max_chars:
+            break
+        tail = candidate
+    return tail
+
+
+def _split_long_line(line):
+    """Divide uma linha excepcionalmente grande em limites entre palavras."""
+    words = line.split()
+    pieces = []
+    current = []
+
+    for word in words:
+        if len(word) > CHUNK:
+            if current:
+                pieces.append(" ".join(current))
+                current = []
+
+            pieces.extend(
+                word[i:i + CHUNK]
+                for i in range(0, len(word), CHUNK)
+            )
+            continue
+
+        candidate = " ".join(current + [word])
+
+        if current and len(candidate) > CHUNK:
+            pieces.append(" ".join(current))
+            current = _tail_context(current, OVERLAP, " ")
+
+            while current and len(" ".join(current + [word])) > CHUNK:
+                current.pop(0)
+
+        current.append(word)
+
+    if current:
+        pieces.append(" ".join(current))
+
+    return pieces
+
+
+def _split_oversized_block(block):
+    """Divide blocos longos preferencialmente entre linhas completas."""
+    if len(block) <= CHUNK:
+        return [block]
+
+    pieces = []
+    current = []
+
+    for line in block.splitlines():
+        if len(line) > CHUNK:
+            if current:
+                pieces.append("\n".join(current))
+                current = []
+
+            pieces.extend(_split_long_line(line))
+            continue
+
+        candidate = "\n".join(current + [line])
+
+        if current and len(candidate) > CHUNK:
+            pieces.append("\n".join(current))
+            current = _tail_context(current, OVERLAP, "\n")
+
+            while current and len("\n".join(current + [line])) > CHUNK:
+                current.pop(0)
+
+        current.append(line)
+
+    if current:
+        pieces.append("\n".join(current))
+
+    return pieces
+
+
 def split(text):
-    text = " ".join(text.split())
-    step = CHUNK - OVERLAP
-    return [text[i : i + CHUNK] for i in range(0, max(len(text), 1), step) if text[i : i + CHUNK].strip()]
+    """Agrupa parágrafos e listas Markdown, preservando o contexto normativo."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+
+    if not text:
+        return []
+
+    blocks = [
+        block.strip()
+        for block in re.split(r"\n[ \t]*\n+", text)
+        if block.strip()
+    ]
+
+    chunks = []
+    current = []
+
+    for block in blocks:
+        for piece in _split_oversized_block(block):
+            candidate = "\n\n".join(current + [piece])
+
+            if current and len(candidate) > CHUNK:
+                chunks.append("\n\n".join(current))
+                current = _tail_context(current, OVERLAP, "\n\n")
+
+                if current and len("\n\n".join(current + [piece])) > CHUNK:
+                    current = []
+
+            current.append(piece)
+
+    if current:
+        chunks.append("\n\n".join(current))
+
+    return chunks
 
 
 def _restante_ms(context):

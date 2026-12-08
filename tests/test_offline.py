@@ -179,6 +179,76 @@ class Offline(unittest.TestCase):
         self.assertGreater(len(pieces), 1)
         self.assertTrue(all(len(p) <= ingest.CHUNK for p in pieces))
 
+
+    def test_20_preserva_principios_artigo_6(self):
+        texto = """## 3. Princípios do tratamento — Art. 6º
+
+1. **Finalidade:** propósitos legítimos e específicos.
+2. **Adequação:** compatibilidade com as finalidades informadas.
+3. **Necessidade:** limitação ao mínimo necessário.
+4. **Livre acesso:** consulta facilitada e gratuita.
+5. **Qualidade dos dados:** exatidão, clareza e atualização.
+6. **Transparência:** informações claras e acessíveis.
+7. **Segurança:** medidas técnicas e administrativas.
+8. **Prevenção:** medidas para prevenir danos.
+9. **Não discriminação:** vedação de tratamento discriminatório.
+10. **Responsabilização e prestação de contas:** demonstração de medidas eficazes.
+"""
+        pieces = ingest.split(texto)
+        principios = [
+            "1. **Finalidade:**", "2. **Adequação:**",
+            "3. **Necessidade:**", "4. **Livre acesso:**",
+            "5. **Qualidade dos dados:**", "6. **Transparência:**",
+            "7. **Segurança:**", "8. **Prevenção:**",
+            "9. **Não discriminação:**",
+            "10. **Responsabilização e prestação de contas:**",
+        ]
+        self.assertTrue(
+            any(
+                all(item in piece for item in principios)
+                and "Art. 6º" in piece
+                for piece in pieces
+            ),
+            "Os dez princípios devem permanecer juntos com a referência ao art. 6º.",
+        )
+
+    def test_21_preserva_bases_legais_artigo_7(self):
+        texto = """### 4.1 Dados pessoais em geral — Art. 7º
+
+- **I — Consentimento:** consentimento do titular.
+- **II — Obrigação legal:** cumprimento de obrigação legal ou regulatória.
+- **III — Políticas públicas:** execução de políticas públicas pela administração pública.
+- **IV — Estudos:** realização de estudos por órgão de pesquisa.
+- **V — Contrato:** execução de contrato ou procedimentos preliminares.
+- **VI — Direitos:** exercício regular de direitos.
+- **VII — Vida:** proteção da vida ou incolumidade física.
+- **VIII — Saúde:** tutela da saúde nas condições legais.
+- **IX — Legítimo interesse:** atendimento aos interesses legítimos.
+- **X — Crédito:** proteção do crédito.
+"""
+        pieces = ingest.split(texto)
+        incisos = [
+            f"**{romano} —"
+            for romano in ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+        ]
+        self.assertTrue(
+            any(
+                all(inciso in piece for inciso in incisos)
+                and "Art. 7º" in piece
+                for piece in pieces
+            ),
+            "Os dez incisos devem permanecer juntos com a referência ao art. 7º.",
+        )
+
+    def test_22_texto_longo_dividido_sem_perda_de_palavras(self):
+        palavras = [f"token{i:04d}" for i in range(1000)]
+        pieces = ingest.split(" ".join(palavras))
+        recuperadas = set(" ".join(pieces).split())
+
+        self.assertGreater(len(pieces), 1)
+        self.assertTrue(all(len(piece) <= ingest.CHUNK for piece in pieces))
+        self.assertTrue(set(palavras).issubset(recuperadas))
+
     # ---------- PDF ----------
     def test_8_pdf_e_transcrito_uma_vez_e_fica_em_cache(self):
         STORE["docs/dudh.pdf"] = b"%PDF-1.7 fake"
