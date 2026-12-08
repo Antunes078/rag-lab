@@ -123,7 +123,8 @@ O prompt reduz riscos de respostas inadequadas, mas não constitui garantia de e
 ├── .terraform.lock.hcl
 ├── .gitignore
 ├── README.md
-└── CLOUDSHELL.md
+├── CLOUDSHELL.md
+└── CUSTOS.md
 ```
 
 O arquivo `lambda/agent.py` pode permanecer no repositório por herança do projeto-base, mas os recursos Terraform desta solução não provisionam endpoint `/agent` nem função Lambda de agente. A interface publicada é `POST /ask`.
@@ -174,7 +175,15 @@ As instruções completas, passo a passo, estão em [`CLOUDSHELL.md`](CLOUDSHELL
 8. invocar a Lambda de ingestão;
 9. testar `POST /ask` e verificar o registro no DynamoDB.
 
-## 8. Limitações e riscos conhecidos
+## 8. Estimativa de custo por consulta
+
+A estimativa detalhada, com tarifas, premissas, fórmulas, cenários mensais e fontes oficiais, está em [`CUSTOS.md`](CUSTOS.md).
+
+Como referência, adotando a tarifa paga padrão do Gemini e hipóteses explícitas de consumo — 3.000 tokens de entrada e 500 de saída na geração, 100 tokens para embedding da pergunta e uma execução Lambda de 512 MB por 3 segundos — o custo variável estimado é de aproximadamente **US$ 0,00219 por consulta** (cerca de **US$ 2,19 a cada 1.000 consultas**). Desse total, aproximadamente US$ 0,002165 são referentes ao Gemini e US$ 0,00002775 à infraestrutura AWS considerada.
+
+O valor é uma estimativa de referência, não uma cobrança medida. O custo efetivo varia conforme tokens reais de entrada/saída, duração da Lambda, tamanho do item gravado no DynamoDB, volume de logs, armazenamento, região, camada gratuita e créditos AWS Academy. As premissas devem ser substituídas por métricas reais quando disponíveis.
+
+## 9. Limitações e riscos conhecidos
 
 - **Autenticação da API:** a rota foi implantada com `authorization_type = NONE`, sem authorizer ou API key. O endpoint é acessível publicamente enquanto existir. Essa configuração foi uma limitação do protótipo acadêmico; não deve ser replicada em produção sem controles adicionais.
 - **Dados enviados ao provedor externo:** a pergunta e os trechos recuperados são enviados à API do Gemini. Não utilizar dados pessoais reais, informações confidenciais, credenciais ou dados internos.
@@ -184,7 +193,7 @@ As instruções completas, passo a passo, estão em [`CLOUDSHELL.md`](CLOUDSHELL
 - **Logs:** a retenção de 7 dias foi um parâmetro operacional do laboratório, não uma afirmação de prazo regulatório geral.
 - **Escopo acadêmico:** a solução não possui autenticação corporativa, gestão formal de identidade, controles de produção ou avaliação jurídica automatizada.
 
-## 9. Evidências e resultado da implantação acadêmica
+## 10. Evidências e resultado da implantação acadêmica
 
 A implantação realizada em 08/12/2026 foi validada e posteriormente desprovisionada. As evidências coletadas registraram:
 
@@ -200,7 +209,7 @@ A implantação realizada em 08/12/2026 foi validada e posteriormente desprovisi
 
 Os registros detalhados foram preservados em um pacote ZIP de evidências separado do repositório. Os valores de conta, endpoint, ETags e outros identificadores operacionais foram mantidos nos registros de evidência, não são necessários para reproduzir o projeto.
 
-## 10. Fontes normativas
+## 11. Fontes normativas
 
 - [Banco Central do Brasil — Resolução CMN nº 4.893/2021](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893)
 - [Banco Central do Brasil — Resolução CMN nº 5.274/2025](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274)
