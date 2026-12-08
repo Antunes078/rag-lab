@@ -55,17 +55,20 @@ Esses princípios são critérios relevantes para avaliar processos de tratament
 
 ### 4.1 Dados pessoais em geral — Art. 7º
 
-O tratamento de dados pessoais pode ocorrer nas hipóteses legais do art. 7º. Entre elas estão:
+O tratamento de dados pessoais pode ocorrer nas seguintes hipóteses legais previstas no art. 7º:
 
-- consentimento do titular;
-- cumprimento de obrigação legal ou regulatória pelo controlador;
-- realização de estudos por órgão de pesquisa, com anonimização sempre que possível;
-- execução de contrato ou procedimentos preliminares relacionados a contrato a pedido do titular;
-- exercício regular de direitos em processo judicial, administrativo ou arbitral;
-- proteção da vida ou da incolumidade física;
-- tutela da saúde nas condições previstas em lei;
-- atendimento aos interesses legítimos do controlador ou de terceiro, ressalvados os direitos e liberdades fundamentais do titular; e
-- proteção do crédito.
+- **I — Consentimento:** fornecimento de consentimento pelo titular;
+- **II — Obrigação legal ou regulatória:** cumprimento de obrigação legal ou regulatória pelo controlador;
+- **III — Políticas públicas:** tratamento e uso compartilhado de dados pela administração pública, necessários à execução de políticas públicas previstas em leis e regulamentos ou respaldadas em contratos, convênios ou instrumentos congêneres, observadas as disposições do Capítulo IV da LGPD;
+- **IV — Estudos por órgão de pesquisa:** realização de estudos por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais;
+- **V — Execução de contrato:** execução de contrato ou de procedimentos preliminares relacionados a contrato do qual o titular seja parte, a pedido do titular;
+- **VI — Exercício regular de direitos:** exercício de direitos em processo judicial, administrativo ou arbitral;
+- **VII — Proteção da vida:** proteção da vida ou da incolumidade física do titular ou de terceiro;
+- **VIII — Tutela da saúde:** procedimentos realizados exclusivamente por profissionais de saúde, serviços de saúde ou autoridade sanitária;
+- **IX — Legítimo interesse:** atendimento aos interesses legítimos do controlador ou de terceiro, ressalvados os direitos e liberdades fundamentais do titular;
+- **X — Proteção do crédito:** tratamento para proteção do crédito, inclusive quanto ao disposto na legislação pertinente.
+
+
 
 **Ponto essencial:** consentimento não é a única hipótese legal de tratamento. A hipótese aplicável deve ser identificada e documentada de acordo com a finalidade, o contexto e as condições legais. A dispensa de consentimento não elimina as demais obrigações previstas na LGPD (art. 7º, § 6º).
 
@@ -82,6 +85,31 @@ O titular tem direito a informações claras, adequadas e ostensivas sobre final
 O legítimo interesse pode fundamentar tratamento para finalidades legítimas em situações concretas, respeitadas as legítimas expectativas do titular e seus direitos e liberdades fundamentais. Somente os dados estritamente necessários à finalidade pretendida podem ser tratados. O controlador deve adotar medidas de transparência. A ANPD pode solicitar RIPD quando o tratamento se basear em legítimo interesse.
 
 ### 4.4 Dados pessoais sensíveis — Art. 11
+
+O tratamento de dados pessoais sensíveis somente poderá ocorrer nas seguintes hipóteses:
+
+- **I — Consentimento:** quando o titular ou seu responsável legal consentir, de forma específica e destacada, para finalidades específicas.
+- **II — Sem consentimento:** quando o tratamento for indispensável para:
+  - **a)** cumprimento de obrigação legal ou regulatória pelo controlador;
+  - **b)** tratamento compartilhado de dados necessários à execução, pela administração pública, de políticas públicas previstas em leis ou regulamentos;
+  - **c)** realização de estudos por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais sensíveis;
+  - **d)** exercício regular de direitos, inclusive em contrato e em processo judicial, administrativo e arbitral;
+  - **e)** proteção da vida ou da incolumidade física do titular ou de terceiro;
+  - **f)** tutela da saúde, exclusivamente em procedimento realizado por profissionais de saúde, serviços de saúde ou autoridade sanitária; ou
+  - **g)** garantia da prevenção à fraude e à segurança do titular nos processos de identificação e autenticação de cadastro em sistemas eletrônicos, resguardados os direitos do art. 9º e observada a ressalva relativa aos direitos e liberdades fundamentais do titular que exijam a proteção dos dados pessoais.
+
+**§ 1º — Alcance:** o artigo também se aplica a qualquer tratamento que revele dados pessoais sensíveis e possa causar dano ao titular, ressalvadas as disposições de legislação específica.
+
+**§ 2º — Publicidade:** quando órgãos e entidades públicas aplicarem as hipóteses das alíneas a e b do inciso II, deverá ser dada publicidade à dispensa de consentimento, conforme o art. 23, inciso I.
+
+**§ 3º — Compartilhamento com vantagem econômica:** a comunicação ou o uso compartilhado de dados pessoais sensíveis entre controladores com objetivo de obter vantagem econômica poderá ser objeto de vedação ou regulamentação pela ANPD, ouvidos os órgãos setoriais do Poder Público.
+
+**§ 4º — Dados sensíveis referentes à saúde:** é vedada a comunicação ou o uso compartilhado desses dados entre controladores com objetivo de obter vantagem econômica, ressalvadas as hipóteses legais relativas à prestação de serviços de saúde, assistência farmacêutica e assistência à saúde, incluindo serviços auxiliares de diagnose e terapia, em benefício dos titulares e observadas as condições legais. Entre as finalidades excepcionadas estão a portabilidade solicitada pelo titular e as transações financeiras e administrativas resultantes desses serviços.
+
+**§ 5º — Planos privados de assistência à saúde:** é vedado às operadoras tratar dados de saúde para seleção de riscos na contratação de qualquer modalidade, assim como na contratação e exclusão de beneficiários.
+
+**Ponto de atenção:** as hipóteses do art. 11 são específicas para dados pessoais sensíveis. Não devem ser confundidas com as bases legais gerais do art. 7º.
+## 5. Anonimização, crianças e término do tratamento
 
 O tratamento de dados pessoais sensíveis possui hipóteses próprias e mais restritas. Pode ocorrer mediante consentimento específico e destacado para finalidades específicas ou, sem consentimento, quando indispensável às situações descritas no art. 11, como cumprimento de obrigação legal ou regulatória, exercício regular de direitos, proteção da vida, tutela da saúde nas condições legais e prevenção à fraude e segurança do titular em processos de identificação e autenticação de cadastro em sistemas eletrônicos, observadas as salvaguardas legais.
 
