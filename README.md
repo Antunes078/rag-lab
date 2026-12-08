@@ -179,9 +179,9 @@ As instruções completas, passo a passo, estão em [`CLOUDSHELL.md`](CLOUDSHELL
 
 A estimativa detalhada, com tarifas, premissas, fórmulas, cenários mensais e fontes oficiais, está em [`CUSTOS.md`](CUSTOS.md).
 
-Como referência, adotando a tarifa paga padrão do Gemini e hipóteses explícitas de consumo — 3.000 tokens de entrada e 500 de saída na geração, 100 tokens para embedding da pergunta e uma execução Lambda de 512 MB por 3 segundos — o custo variável estimado é de aproximadamente **US$ 0,00219 por consulta** (cerca de **US$ 2,19 a cada 1.000 consultas**). Desse total, aproximadamente US$ 0,002165 são referentes ao Gemini e US$ 0,00002775 à infraestrutura AWS considerada.
+Como referência, adotando a tarifa paga padrão do Gemini e hipóteses explícitas de consumo — 3.000 tokens de entrada e 500 de saída na geração, 100 tokens para embedding da pergunta e uma execução Lambda de 512 MB por 3 segundos — o custo variável estimado é de aproximadamente **US$ 0,00219270 por consulta** (cerca de **US$ 2,19270 a cada 1.000 consultas**). Desse total, aproximadamente US$ 0,00216500 são referentes ao Gemini e US$ 0,00002770 à infraestrutura AWS considerada.
 
-O valor é uma estimativa de referência, não uma cobrança medida. O custo efetivo varia conforme tokens reais de entrada/saída, duração da Lambda, tamanho do item gravado no DynamoDB, volume de logs, armazenamento, região, camada gratuita e créditos AWS Academy. As premissas devem ser substituídas por métricas reais quando disponíveis.
+O valor é uma estimativa bruta de referência, antes de franquias gratuitas e créditos, e não uma cobrança medida. O custo efetivo varia conforme tokens reais de entrada/saída, duração da Lambda, tamanho do item gravado no DynamoDB, volume de logs, armazenamento, região, camada gratuita e créditos AWS Academy. As premissas devem ser substituídas por métricas reais quando disponíveis.
 
 ## 9. Limitações e riscos conhecidos
 

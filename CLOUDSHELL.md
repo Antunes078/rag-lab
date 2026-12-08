@@ -4,6 +4,8 @@ Este roteiro descreve como reproduzir o **Assistente de Auditoria Regulatória**
 
 Leia também o [`README.md`](README.md), que apresenta o objetivo, a arquitetura, os componentes e as limitações.
 
+A metodologia de estimativa por consulta (Gemini + AWS), com premissas e tarifas de referência, está em [`CUSTOS.md`](CUSTOS.md). A projeção não representa uma fatura real e deve ser recalculada se os modelos, região ou volume de uso forem alterados.
+
 ## 1. Pré-requisitos
 
 - AWS Academy Learner Lab ativo (`Start Lab`) e acesso ao AWS Console;
@@ -333,3 +335,7 @@ Se o Terraform solicitar `gemini_api_key`, obtenha uma chave válida nova e carr
 - Trate `terraform.tfstate`, planos binários e variáveis de ambiente como material sensível.
 - Não publique credenciais, chaves Gemini, tokens temporários AWS ou outputs sensíveis no GitHub.
 - Ao encerrar o laboratório, destrua os recursos Terraform, remova o bucket e revogue a chave Gemini.
+
+## Estimativa de custos
+
+A metodologia e o exemplo numérico de custo por consulta estão documentados em [`CUSTOS.md`](CUSTOS.md). A estimativa é baseada em tarifas públicas e premissas de consumo; ela não representa uma fatura real do AWS Academy ou do Google AI Studio.
