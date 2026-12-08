@@ -43,5 +43,5 @@ variable "agent_max_steps" {
 variable "max_output_tokens" {
   description = "Teto de tokens da resposta (guardrail de custo)."
   type        = number
-  default     = 512
+  default     = 1024
 }
